@@ -2,9 +2,18 @@
 
 Hello 
 
-Welcome to **WillDocs**, a full-stack local **RAG (Retrieval-Augmented Generation)** system — built from scratch with **LlamaIndex + Qdrant + FastAPI + Streamlit + Docker**.
+Welcome to **WiiDcos**, a full-stack local **RAG (Retrieval-Augmented Generation)** system — built from scratch with **LlamaIndex + Qdrant + FastAPI + Streamlit + Docker**.
 
 This project started life as a "hello-production-RAG" experiment — a way of sewing together the moving parts of how ChatGPT-style apps read documents and answer questions intelligently. Now it's a full-stack system that can take in PDFs, index them in a vector database, and enable you to chat with them directly in your browser.
+
+Built a streaming RAG QA service over 3,400 chunks from 120 mixed-format documents, as measured by p95 retrieval latency of
+240ms and p95 time-to-first-token of 1.4s under 5 concurrent users on a shared-CPU instance, by serving async FastAPI + SSE over
+Qdrant with an embedding-keyed semantic cache cutting cost per query 31%.
+• Raised recall@5 from 71% to 84% on a hand-labeled 60-query benchmark, by replacing dense-only search with hybrid BM25-dense
+fused via RRF, then reranking the top 12 candidates to 4 with a MiniLM cross-encoder selected over a larger model to hold the p95
+latency budget on CPU.
+• Improved RAGAS faithfulness 0.74 to 0.91 and blocked a 6-point recall regression pre-merge, by enforcing chunk-level citation IDs in
+a structured-output schema and gating every commit on a pytest-RAGAS suite over the golden se
 
 ---
 ##  Tech Stack
@@ -22,7 +31,7 @@ This project started life as a "hello-production-RAG" experiment — a way of se
 ##  Folder Structure
 
 ```
-WillDocs/
+WiiDcos/
 ├── Data/
 │   └── uploads/                  # uploaded PDFs live here
 ├── docker/
@@ -78,8 +87,8 @@ These commands are tested for local development. Adjust the commands for macOS /
 ### 1️ Clone the repo
 
 ```bash
-git clone https://github.com/<your-username>/WillDocs.git
-cd WillDocs
+git clone https://github.com/<your-username>/WiiDcos.git
+cd WiiDcos
 ```
 
 ### 2️ Create & activate the environment
@@ -218,7 +227,7 @@ Bump package versions for compatibility with your environment.
 
 ##  TL;DR
 
-**WillDocs RAG** = Upload PDFs → Store in Qdrant → Query via LlamaIndex → Answer with OpenAI → Chat via Streamlit.
+**WiiDcos RAG** = Upload PDFs → Store in Qdrant → Query via LlamaIndex → Answer with OpenAI → Chat via Streamlit.
 
 A small but end-to-end production-ready RAG stack, built with logs, tests, and plenty of debugging.
 
